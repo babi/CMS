@@ -13,6 +13,11 @@ using System.Web.Mvc;
 
 namespace Kooboo.CMS.Modules.Publishing.Web.Areas.Publishing.Controllers
 {
+    /// <summary>
+    /// 发布队列管理。与 LocalPublishingQueueController 保持一致，
+    /// 要求 Publishing 区域的 Local.Queue 权限，避免匿名用户创建或删除发布任务。
+    /// </summary>
+    [Kooboo.CMS.Web.Authorizations.Authorization(AreaName = "Publishing", Group = "Local", Name = "Queue", Order = 1)]
     public class PublishingQueueController : AreaControllerBase
     {
         #region .ctor

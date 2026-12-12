@@ -20,6 +20,11 @@ using System.Web;
 using System.Web.Mvc;
 namespace Kooboo.CMS.Web.Areas.Contents.Controllers
 {
+    /// <summary>
+    /// 媒体文件夹管理。整个控制器要求 Contents 区域的 Folder 权限，
+    /// 否则匿名用户可以增删改媒体目录（Delete 动作未限定 HttpPost）。
+    /// </summary>
+    [Kooboo.CMS.Web.Authorizations.Authorization(AreaName = "Contents", Group = "", Name = "Folder", Order = 1)]
     public class MediaFolderController : ManagerControllerBase
     {
         #region .ctor

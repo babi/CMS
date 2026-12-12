@@ -21,6 +21,11 @@ using Kooboo.CMS.Search.Models;
 
 namespace Kooboo.CMS.Web.Areas.Contents.Controllers
 {
+    /// <summary>
+    /// 搜索索引管理。要求 Contents 区域的 SearchSetting 权限，
+    /// 避免匿名用户直接触发索引重建或读取索引摘要。
+    /// </summary>
+    [Kooboo.CMS.Web.Authorizations.Authorization(AreaName = "Contents", Group = "", Name = "SearchSetting", Order = 1)]
     public class SearchIndexController : ManagerControllerBase
     {
         IndexSummaryService IndexSummaryService { get; set; }
@@ -40,6 +45,8 @@ namespace Kooboo.CMS.Web.Areas.Contents.Controllers
         } 
         #endregion
         #region Rebuild
+        // 该动作会重建索引，限定为 POST，避免被 GET 链接或浏览器预取触发
+        [HttpPost]
         public virtual ActionResult Rebuild(FolderIndexInfo[] model, string @return)
         {
             var data = new JsonResultData(ModelState);

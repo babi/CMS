@@ -33,7 +33,11 @@ using Kooboo.Web;
 using Kooboo.CMS.Content.Persistence;
 namespace Kooboo.CMS.Web.Areas.Contents.Controllers
 {
-    [LargeFileAuthorization(AreaName = "Contents", Group = "", Name = "Content", Order = 1)]
+    /// <summary>
+    /// 媒体内容管理。要求 Contents 区域的 Content 权限。
+    /// 原 LargeFileAuthorization 对名为 largefile 的动作无条件放行，现已改为普通授权。
+    /// </summary>
+    [Kooboo.CMS.Web.Authorizations.Authorization(AreaName = "Contents", Group = "", Name = "Content", Order = 1)]
     public class MediaContentController : ContentControllerBase
     {
         #region .ctor
@@ -500,7 +504,8 @@ namespace Kooboo.CMS.Web.Areas.Contents.Controllers
         }
 
         [HttpPost]
-        [LargeFileAuthorization(Order = 1)]
+        // 不能只移除 LargeFileAuthorizationAttribute 的 AuthorizeCore 重写：动作级特性会带空 Permission 参与校验，
+        // 导致非管理员的大文件上传被静默拒绝，因此直接删除该动作级特性，由类级授权统一生效。
         public virtual ActionResult LargeFile(FormCollection form, string folderName)
         {
             var f = folderName.Substring(folderName.LastIndexOf('/') + 1);

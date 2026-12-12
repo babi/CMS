@@ -15,6 +15,11 @@ using Kooboo.CMS.Web.Interoperability.MetaWeblog;
 
 namespace Kooboo.CMS.Web.Areas.Contents.Controllers
 {
+    /// <summary>
+    /// MetaWeblog 接口入口。凭据校验由 MetaWeblogAPIHandler 内部完成，
+    /// 因此这里必须匿名可访问，不能依赖登录 Cookie。
+    /// </summary>
+    [System.Web.Mvc.AllowAnonymous]
     public class MetaweblogController : Controller
     {
         //

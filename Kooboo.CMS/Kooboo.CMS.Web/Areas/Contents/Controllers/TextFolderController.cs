@@ -129,7 +129,7 @@ namespace Kooboo.CMS.Web.Areas.Contents.Controllers
 
         #region Delete
         // Kooboo.CMS.Account.Models.Permission.Contents_FolderPermission
-        //[Kooboo.CMS.Web.Authorizations.Authorization(AreaName = "Contents", Group = "", Name = "Folder", Order = 99)]
+        [Kooboo.CMS.Web.Authorizations.Authorization(AreaName = "Contents", Group = "", Name = "Folder", Order = 99)]
         [HttpPost]
         public virtual ActionResult Delete(TextFolder[] model)
         {
@@ -149,6 +149,7 @@ namespace Kooboo.CMS.Web.Areas.Contents.Controllers
         #endregion
 
         #region Relations
+        [Kooboo.CMS.Web.Authorizations.Authorization(AreaName = "Contents", Group = "", Name = "Content", Order = 1)]
         public virtual ActionResult Relations(string uuid)
         {
             var model = Manager.Relations(new TextFolder(Repository, uuid));
@@ -157,6 +158,7 @@ namespace Kooboo.CMS.Web.Areas.Contents.Controllers
         }
         #endregion
 
+        [Kooboo.CMS.Web.Authorizations.Authorization(AreaName = "Contents", Group = "", Name = "Content", Order = 1)]
         public virtual ActionResult GetSchemaFields(string schemaName)
         {
             var schema = new Schema(Repository, schemaName).AsActual();

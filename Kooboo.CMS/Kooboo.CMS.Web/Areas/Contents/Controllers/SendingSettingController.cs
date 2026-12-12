@@ -21,6 +21,11 @@ using Kooboo.CMS.Common;
 using Kooboo.Globalization;
 namespace Kooboo.CMS.Web.Areas.Contents.Controllers
 {
+    /// <summary>
+    /// 内容发送（广播）设置管理。与 ReceivingSettingController 保持一致，
+    /// 要求 Contents 区域的 Broadcasting 权限，防止匿名用户改写对外推送目标。
+    /// </summary>
+    [Kooboo.CMS.Web.Authorizations.Authorization(AreaName = "Contents", Group = "", Name = "Broadcasting", Order = 1)]
     public class SendingSettingController : ManagerControllerBase
     {
         #region .ctor
@@ -109,6 +114,8 @@ namespace Kooboo.CMS.Web.Areas.Contents.Controllers
         #endregion
 
         #region Delete
+        // 删除属于状态变更，限定 POST（视图 Index.cshtml 已使用 data-command-type="AjaxPost"）
+        [HttpPost]
         public virtual ActionResult Delete(SendingSetting[] Model)
         {
             var data = new JsonResultData(ModelState);

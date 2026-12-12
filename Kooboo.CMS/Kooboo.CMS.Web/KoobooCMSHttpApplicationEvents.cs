@@ -68,6 +68,10 @@ namespace Kooboo.CMS.Web
         {
             base.Application_Start(sender, e);
 
+            // 全局默认拒绝过滤器：管理端命名空间下未显式标注授权的控制器一律要求登录，
+            // 它是"遗漏授权特性"的兜底网，必须排在所有授权过滤器之前执行。
+            GlobalFilters.Filters.Add(new Kooboo.CMS.Web.Authorizations.GlobalAuthorizationAttribute());
+
             //execute the initializer method.
             ApplicationInitialization.Execute();
 

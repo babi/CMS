@@ -233,6 +233,8 @@ namespace Kooboo.CMS.Web.Areas.Sites.Controllers
             });
             return Json(data);
         }
+        // GET 版本用于弹出确认页，同样需要授权，否则会匿名泄露站点信息
+        [Kooboo.CMS.Web.Authorizations.Authorization(AreaName = "Sites", Group = "System", Name = "Settings", Order = 1)]
         public virtual ActionResult DeleteRepository(string siteName)
         {
             return View(new Site(siteName));
@@ -379,6 +381,8 @@ namespace Kooboo.CMS.Web.Areas.Sites.Controllers
         }
 
 
+        // 与 POST 重载保持一致，使用创建站点授权
+        [CreateSiteAuthroziation]
         public ActionResult ImportRepository(string siteName)
         {
             return View();
@@ -460,6 +464,7 @@ namespace Kooboo.CMS.Web.Areas.Sites.Controllers
         #endregion
 
         #region ClearCache
+        [Kooboo.CMS.Web.Authorizations.Authorization(AreaName = "Sites", Group = "System", Name = "Settings", Order = 1)]
         [HttpPost]
         public virtual ActionResult ClearCache()
         {
@@ -545,6 +550,8 @@ namespace Kooboo.CMS.Web.Areas.Sites.Controllers
         #endregion
 
         #region TestSMTP
+        // 该动作会用请求中的 Smtp.Host 建立 SMTP 连接，未授权时构成 SSRF，必须限定为已授权用户
+        [Kooboo.CMS.Web.Authorizations.Authorization(AreaName = "Sites", Group = "System", Name = "Settings", Order = 1)]
         public ActionResult TestSMTP(Site site)
         {
             JsonResultData data = new JsonResultData();

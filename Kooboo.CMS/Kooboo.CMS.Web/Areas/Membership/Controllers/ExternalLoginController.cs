@@ -23,6 +23,11 @@ using System.Net;
 
 namespace Kooboo.CMS.Web.Areas.Membership.Controllers
 {
+    /// <summary>
+    /// 第三方（OAuth）登录入口与回调。认证尚未建立时必须可匿名访问，
+    /// 否则全局默认拒绝过滤器会阻断整个第三方登录流程。
+    /// </summary>
+    [System.Web.Mvc.AllowAnonymous]
     public class ExternalLoginController : Controller
     {
         #region .ctor

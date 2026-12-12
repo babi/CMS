@@ -20,6 +20,11 @@ using Kooboo.CMS.Common;
 using Kooboo.CMS.Common.DataViolation;
 namespace Kooboo.CMS.Web.Areas.Account.Controllers
 {
+    /// <summary>
+    /// 登录、登出、找回/重置密码。必须允许匿名访问，
+    /// 否则全局默认拒绝过滤器会导致根本没人能登录。
+    /// </summary>
+    [System.Web.Mvc.AllowAnonymous]
     public class LogOnController : ControllerBase
     {
         public UserManager UserManager { get; private set; }
